@@ -1,0 +1,409 @@
+openapi: 3.0.3
+info:
+  description: |
+    API specification for managing customer credit cards.
+    Supports card lifecycle management, transactions, payments, and limits.
+  title: Credit Card Management API
+  version: 1.0.0
+servers:
+- description: Production Server
+  url: https://api.bank-example.com/v1
+- description: Sandbox Server
+  url: https://sandbox.bank-example.com/v1
+security:
+- bearerAuth: []
+tags:
+- description: Credit card operations
+  name: Credit Cards
+- description: Credit card transaction operations
+  name: Transactions
+- description: Credit card payment operations
+  name: Payments
+paths:
+  /credit-cards:
+    post:
+      operationId: createCreditCard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreditCardRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditCard"
+          description: Credit card created successfully
+        "400":
+          content:
+            application/json:
+              example:
+                errorCode: CC400
+                message: Invalid request data
+          description: Invalid request
+      summary: Issue a new credit card
+      tags:
+      - Credit Cards
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Credit Cards
+  /credit-cards/{cardId}:
+    get:
+      operationId: getCreditCard
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditCard"
+          description: Credit card details
+        "404":
+          content:
+            application/json:
+              example:
+                errorCode: CC404
+                message: Credit card not found
+          description: Resource not found
+      summary: Get credit card details
+      tags:
+      - Credit Cards
+      x-accepts: application/json
+      x-tags:
+      - tag: Credit Cards
+  /credit-cards/{cardId}/activate:
+    put:
+      operationId: activateCard
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                message: Credit card activated successfully
+                status: ACTIVE
+          description: Card activated
+      summary: Activate credit card
+      tags:
+      - Credit Cards
+      x-accepts: application/json
+      x-tags:
+      - tag: Credit Cards
+  /credit-cards/{cardId}/status:
+    put:
+      operationId: updateCardStatus
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/updateCardStatus_request"
+        required: true
+      responses:
+        "200":
+          description: Card status updated
+      summary: Update card status
+      tags:
+      - Credit Cards
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Credit Cards
+  /credit-cards/{cardId}/limit:
+    get:
+      operationId: getCreditLimit
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditLimit"
+          description: Credit limit details
+      summary: Get credit limit information
+      tags:
+      - Credit Cards
+      x-accepts: application/json
+      x-tags:
+      - tag: Credit Cards
+  /credit-cards/{cardId}/transactions:
+    get:
+      operationId: getTransactions
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: fromDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: toDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Transaction"
+                type: array
+          description: Transaction list
+      summary: Get card transactions
+      tags:
+      - Transactions
+      x-accepts: application/json
+      x-tags:
+      - tag: Transactions
+  /credit-cards/{cardId}/payments:
+    post:
+      operationId: makePayment
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                paymentId: PAY12345
+                amount: 5000
+                status: SUCCESS
+          description: Payment completed
+      summary: Make credit card payment
+      tags:
+      - Payments
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Payments
+  /credit-cards/{cardId}/limit-request:
+    post:
+      operationId: requestLimitIncrease
+      parameters:
+      - explode: false
+        in: path
+        name: cardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/requestLimitIncrease_request"
+        required: true
+      responses:
+        "202":
+          description: Limit increase request submitted
+      summary: Request credit limit increase
+      tags:
+      - Credit Cards
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Credit Cards
+components:
+  responses:
+    BadRequest:
+      content:
+        application/json:
+          example:
+            errorCode: CC400
+            message: Invalid request data
+      description: Invalid request
+    NotFound:
+      content:
+        application/json:
+          example:
+            errorCode: CC404
+            message: Credit card not found
+      description: Resource not found
+  schemas:
+    CreditCardRequest:
+      example:
+        customerId: CUST10001
+        cardType: VISA
+        creditLimit: 100000
+      properties:
+        customerId:
+          example: CUST10001
+          type: string
+        cardType:
+          enum:
+          - VISA
+          - MASTERCARD
+          - AMEX
+          type: string
+        creditLimit:
+          example: 100000
+          type: number
+      required:
+      - cardType
+      - customerId
+      type: object
+    CreditCard:
+      example:
+        expiryDate: 12/30
+        cardId: CARD12345
+        customerId: customerId
+        cardType: cardType
+        maskedCardNumber: '**** **** **** 1234'
+        status: ACTIVE
+      properties:
+        cardId:
+          example: CARD12345
+          type: string
+        customerId:
+          type: string
+        maskedCardNumber:
+          example: '**** **** **** 1234'
+          type: string
+        cardType:
+          type: string
+        expiryDate:
+          example: 12/30
+          type: string
+        status:
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - CLOSED
+          type: string
+      type: object
+    CreditLimit:
+      example:
+        availableLimit: 75000
+        totalLimit: 100000
+        usedLimit: 25000
+      properties:
+        totalLimit:
+          example: 100000
+          type: number
+        availableLimit:
+          example: 75000
+          type: number
+        usedLimit:
+          example: 25000
+          type: number
+      type: object
+    Transaction:
+      example:
+        transactionType: PURCHASE
+        amount: 4500
+        merchant: Amazon
+        transactionDate: 2000-01-23T04:56:07.000+00:00
+        transactionId: TXN10001
+      properties:
+        transactionId:
+          example: TXN10001
+          type: string
+        transactionDate:
+          format: date-time
+          type: string
+        merchant:
+          example: Amazon
+          type: string
+        amount:
+          example: 4500
+          type: number
+        transactionType:
+          enum:
+          - PURCHASE
+          - REFUND
+          - PAYMENT
+          type: string
+      type: object
+    PaymentRequest:
+      example:
+        amount: 5000
+        paymentMode: BANK_TRANSFER
+      properties:
+        amount:
+          example: 5000
+          type: number
+        paymentMode:
+          enum:
+          - BANK_TRANSFER
+          - UPI
+          - DEBIT_CARD
+          type: string
+      required:
+      - amount
+      type: object
+    updateCardStatus_request:
+      properties:
+        status:
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - CLOSED
+          type: string
+      type: object
+    requestLimitIncrease_request:
+      properties:
+        requestedLimit:
+          example: 200000
+          type: number
+      type: object
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
