@@ -1,0 +1,231 @@
+{
+  "info" : {
+    "name" : "credit-card-management-api Postman Collection",
+    "description" : "API specification for managing customer credit cards.\nSupports card lifecycle management, transactions, payments, and limits.\n\n\nOpenAPI version: 1.0.0",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth" : {
+    "type" : "bearer",
+    "bearer" : [ {
+      "key" : "token",
+      "value" : "{{accessToken}}",
+      "type" : "string"
+    } ]
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "https://credit-card-management-api-spipnh6wiq-uc.a.run.app/v1",
+    "type" : "string",
+    "description" : "Override with the base URL of the deployed Apigee proxy."
+  }, {
+    "key" : "accessToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "cardId",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "fromDate",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "toDate",
+    "value" : "",
+    "type" : "string"
+  } ],
+  "item" : [ {
+    "name" : "Issue a new credit card",
+    "request" : {
+      "method" : "POST",
+      "description" : "Issue a new credit card\n\nResponses:\n- 201: Credit card created successfully\n- 400: Invalid request",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Get credit card details",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get credit card details\n\nResponses:\n- 200: Credit card details\n- 404: Resource not found",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId" ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Activate credit card",
+    "request" : {
+      "method" : "PUT",
+      "description" : "Activate credit card\n\nResponses:\n- 200: Card activated",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId/activate",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId", "activate" ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Update card status",
+    "request" : {
+      "method" : "PUT",
+      "description" : "Update card status\n\nResponses:\n- 200: Card status updated",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId/status",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId", "status" ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Get credit limit information",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get credit limit information\n\nResponses:\n- 200: Credit limit details",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId/limit",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId", "limit" ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Get card transactions",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get card transactions\n\nResponses:\n- 200: Transaction list",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId/transactions?fromDate={{fromDate}}&toDate={{toDate}}",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId", "transactions" ],
+        "query" : [ {
+          "key" : "fromDate",
+          "value" : "{{fromDate}}",
+          "disabled" : true
+        }, {
+          "key" : "toDate",
+          "value" : "{{toDate}}",
+          "disabled" : true
+        } ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Make credit card payment",
+    "request" : {
+      "method" : "POST",
+      "description" : "Make credit card payment\n\nResponses:\n- 200: Payment completed",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId/payments",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId", "payments" ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Request credit limit increase",
+    "request" : {
+      "method" : "POST",
+      "description" : "Request credit limit increase\n\nResponses:\n- 202: Limit increase request submitted",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/credit-cards/:cardId/limit-request",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "credit-cards", ":cardId", "limit-request" ],
+        "variable" : [ {
+          "key" : "cardId",
+          "value" : "{{cardId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  } ]
+}

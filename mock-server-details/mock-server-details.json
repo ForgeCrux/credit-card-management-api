@@ -1,0 +1,164 @@
+{
+  "microserviceId" : "6a6c90f18fa79c7a52f87f24",
+  "mocks" : [ {
+    "id" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+    "microserviceId" : "6a6c90f18fa79c7a52f87f24",
+    "specMetadataId" : "6a6c90f70fb255790e6348e1",
+    "apiSpecName" : "Credit Card Management API",
+    "name" : "mock-credit-card-management-api",
+    "mockServiceName" : "mock-credit-card-management-api",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-67c3d8cf",
+    "responseLatencyMs" : 0,
+    "mockUrl" : "mock-67c3d8cf",
+    "isPrivate" : true,
+    "delayMs" : 0,
+    "requestCount" : 8,
+    "createdAt" : "2026-07-31T12:11:44.852Z",
+    "updatedAt" : "2026-07-31T12:11:49.052Z",
+    "endpoints" : [ {
+      "id" : "56d85a82-1e18-4ab7-bbfe-ed8e1d130c21",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards",
+      "method" : "POST",
+      "responseStatus" : 201,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"cardId\":\"CARD12345\",\"customerId\":\"string\",\"maskedCardNumber\":\"**** **** **** 1234\",\"cardType\":\"string\",\"expiryDate\":\"12/30\",\"status\":\"ACTIVE\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"customerId\":\"CUST10001\",\"cardType\":\"VISA\",\"creditLimit\":100000}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.891Z",
+      "updatedAt" : "2026-07-31T12:11:44.892Z"
+    }, {
+      "id" : "49a2a8a8-a6e1-4f69-87f1-9fad7e93988e",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"cardId\":\"CARD12345\",\"customerId\":\"string\",\"maskedCardNumber\":\"**** **** **** 1234\",\"cardType\":\"string\",\"expiryDate\":\"12/30\",\"status\":\"ACTIVE\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.901Z",
+      "updatedAt" : "2026-07-31T12:11:44.901Z"
+    }, {
+      "id" : "5b0d3f28-a866-4198-bb06-70f13eef3f5e",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}/activate",
+      "method" : "PUT",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"message\":\"Credit card activated successfully\",\"status\":\"ACTIVE\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.913Z",
+      "updatedAt" : "2026-07-31T12:11:44.913Z"
+    }, {
+      "id" : "33f60b91-af7d-4b94-8899-1b5df248d59c",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}/limit",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"totalLimit\":100000,\"availableLimit\":75000,\"usedLimit\":25000}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.941Z",
+      "updatedAt" : "2026-07-31T12:11:44.942Z"
+    }, {
+      "id" : "6e19eee7-9ffb-46c6-8367-b3898a7e1e90",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}/limit-request",
+      "method" : "POST",
+      "responseStatus" : 202,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"requestedLimit\":200000}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.975Z",
+      "updatedAt" : "2026-07-31T12:11:44.975Z"
+    }, {
+      "id" : "6f5e09ce-1b2b-4089-8f33-c2f205cfb33c",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}/payments",
+      "method" : "POST",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"paymentId\":\"PAY12345\",\"amount\":5000,\"status\":\"SUCCESS\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"amount\":5000,\"paymentMode\":\"BANK_TRANSFER\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.963Z",
+      "updatedAt" : "2026-07-31T12:11:44.964Z"
+    }, {
+      "id" : "73c2e117-8a81-4e5d-82f0-f35434dc2cf6",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}/status",
+      "method" : "PUT",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"status\":\"ACTIVE\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.930Z",
+      "updatedAt" : "2026-07-31T12:11:44.931Z"
+    }, {
+      "id" : "7b52a184-7331-4f45-bc95-766db2f41112",
+      "mockId" : "72b0e2ec-b948-444d-95e8-70a712f754ae",
+      "path" : "/credit-cards/{cardId}/transactions",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "[{\"transactionId\":\"TXN10001\",\"transactionDate\":\"2024-01-01T00:00:00Z\",\"merchant\":\"Amazon\",\"amount\":4500,\"transactionType\":\"PURCHASE\"}]",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-07-31T12:11:44.952Z",
+      "updatedAt" : "2026-07-31T12:11:44.953Z"
+    } ]
+  } ]
+}
